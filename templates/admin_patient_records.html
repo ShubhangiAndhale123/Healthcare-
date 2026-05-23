@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Patient Records | HealthCare+</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+
+  <style>
+    .records-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    .records-table th, .records-table td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+    .records-table th {
+      background-color: #f4f4f4;
+    }
+    .status.upcoming { color: #007bff; font-weight: 600; }
+    .status.completed { color: #28a745; font-weight: 600; }
+    .status.cancelled { color: #dc3545; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>HealthCare+ Admin</h2>
+      <ul>
+        <li><a href="{{ url_for('admin_dashboard') }}"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+        <li><a href="{{ url_for('admin_users') }}"><i data-lucide="users"></i> Users</a></li>
+        <li><a href="{{ url_for('admin_doctors') }}"><i data-lucide="user-cog"></i> Doctors</a></li>
+        <li class="active"><i data-lucide="database"></i> Records</li>
+        <li><a href="{{ url_for('admin_analytics') }}"><i data-lucide="bar-chart-3"></i> Analytics</a></li>
+        <li><a href="{{ url_for('admin_system_health') }}"><i data-lucide="activity"></i> System Health</a></li>
+        <li><a href="{{ url_for('logout') }}"><i data-lucide="log-out"></i> Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header>
+        <h1><i data-lucide="database"></i> Patient Records</h1>
+        <p>Total Records: {{ records|length }}</p>
+      </header>
+
+      <table class="records-table">
+        <thead>
+          <tr>
+            <th>Patient</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Appointment Date</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in records %}
+          <tr>
+            <td>{{ r.patient_name }}</td>
+            <td>{{ r.email }}</td>
+            <td>{{ r.phone_no }}</td>
+            <td>{{ r.description }}</td>
+            <td class="status {{ r.status|lower }}">{{ r.status }}</td>
+            <td>{{ r.appointment_date.strftime('%d %b %Y') }}</td>
+            <td>{{ r.appointment_time }}</td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="7" style="text-align:center;">No records found</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+    </main>
+  </div>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

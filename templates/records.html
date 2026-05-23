@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports & Records | HealthCare+</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='records.css') }}">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+    }
+
+    .container {
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background: linear-gradient(180deg, #0077b6, #0099cc);
+      color: #fff;
+      padding: 20px;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar li {
+      margin: 20px 0;
+    }
+
+    .sidebar a, .sidebar li.active {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sidebar li.active {
+      font-weight: 600;
+    }
+
+    /* Main content */
+    .main-content {
+      flex: 1;
+      padding: 30px;
+    }
+
+    header h1 {
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: #555;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    /* Table styling */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+    }
+
+    th {
+      background: #0077b6;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+      background: #f4f6f9;
+    }
+
+    .file-link {
+      color: #0077b6;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .file-link:hover {
+      text-decoration: underline;
+    }
+
+    .status {
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      text-align: center;
+      display: inline-block;
+    }
+
+    .status.uploaded {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .status.pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status.reviewed {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>HealthCare+</h2>
+    <ul>
+      <li>
+        <a href="{{ url_for('dashboard') }}">
+          <i data-lucide="layout-dashboard"></i> Dashboard
+        </a>
+      </li>
+      <li>
+        <a href="{{ url_for('overview') }}">
+          <i data-lucide="activity"></i> Patient Overview
+        </a>
+      </li>
+      <li>
+        <a href="{{ url_for('appointments') }}">
+          <i data-lucide="calendar"></i> Appointments
+        </a>
+      </li>
+      <li class="active">
+        <i data-lucide="file-text"></i> Reports & Records
+      </li>
+      <li>
+        <a href="{{ url_for('medicine') }}">
+          <i data-lucide="pill"></i> Medicine Tracker
+        </a>
+      </li>
+      <li>
+        <a href="{{ url_for('health_analytics') }}">
+          <i data-lucide="bar-chart-3"></i> Health Analytics
+        </a>
+      </li>
+      <li>
+        <a href="{{ url_for('notifications') }}">
+          <i data-lucide="bell"></i> Notifications
+        </a>
+      </li>
+      <li>
+        <a href="{{ url_for('directory') }}">
+          <i data-lucide="users"></i> Doctor Directory
+        </a>
+      </li>
+      <li>
+        <a href="{{ url_for('logout') }}">
+          <i data-lucide="log-out"></i> Logout
+        </a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <header>
+      <h1><i data-lucide="file-text"></i> My Reports</h1>
+      <p id="dateTime"></p>
+    </header>
+
+    <section class="report-list">
+      <h2>Uploaded Reports by Doctors</h2>
+
+      <table id="reportTable">
+        <thead>
+          <tr>
+            <th>Report Title</th>
+            <th>Doctor</th>
+            <th>Date</th>
+            <th>File</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% if reports %}
+            {% for report in reports %}
+              <tr>
+                <td>{{ report.report_title }}</td>
+                <td>Dr. {{ report.doctor_name }}</td>
+                <td>{{ report.report_date }}</td>
+                <td>
+                  <a href="{{ url_for('static', filename=report.file_path) }}" target="_blank" class="file-link">
+                    View
+                  </a>
+                </td>
+                <td>
+                  <span class="status uploaded">Uploaded</span>
+                </td>
+              </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="5" style="text-align:center; padding:20px; color:#777;">
+                No reports uploaded yet
+              </td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  lucide.createIcons();
+
+  const dateTime = document.getElementById("dateTime");
+  setInterval(() => {
+    dateTime.textContent = new Date().toLocaleString();
+  }, 1000);
+</script>
+
+</body>
+</html>

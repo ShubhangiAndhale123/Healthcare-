@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Doctor Dashboard | HealthCare+</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+
+<body>
+<div class="container">
+
+  <aside class="sidebar">
+    <h2>HealthCare+🏥</h2>
+    <ul>
+      <li class="active"><i data-lucide="layout-dashboard"></i> Dashboard</li>
+      <li><a href="{{url_for('doctor_my_patients')}}"><i data-lucide="users"></i> My Patients</a></li>
+      <li><a href="{{url_for('doctor_appointments')}}"><i data-lucide="calendar"></i> Appointments</a></li>
+      <li><a href="{{ url_for('doctor_patient_reports') }}"><i data-lucide="file-text"></i> Patient Reports</a></li>
+      <li><a href="{{ url_for('doctor_analytics') }}"><i data-lucide="bar-chart-3"></i> Analytics</a></li>
+      <li><a href="{{ url_for('doctor_directory') }}"><i data-lucide="users"></i> Doctor Directory</a>
+      <li><a href="{{ url_for('doctor_clinics') }}"><i data-lucide="home"></i> Doctor Clinic</a>
+      <li><a href="{{ url_for('logout') }}"><i data-lucide="log-out"></i> Logout</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <header>
+      <h1 id="greeting"></h1>
+      <p id="dateTime"></p>
+    </header>
+
+    <section class="dashboard-grid">
+      <div class="card"onclick="window.location='{{ url_for('doctor_my_patients') }}'">
+         <i data-lucide="users"></i>
+         <h3>Patient List</h3>
+      </div>
+      
+
+      <div class="card"onclick="window.location='{{ url_for('doctor_appointments') }}'">
+         <i data-lucide="calendar"></i>
+         <h3>Appointments</h3>
+      </div>
+      
+      <div class="card" onclick="window.location='{{ url_for('doctor_appointments') }}'">
+        <i data-lucide="pill"></i>
+         <h3>Prescription & Medicines</h3>
+     </div>
+
+
+      <div class="card"onclick="window.location='{{ url_for('doctor_patient_reports') }}'">
+         <i data-lucide="file-text"></i>
+         <h3>Patient Reports</h3>
+      </div>
+         
+      <div class="card"onclick="window.location='{{ url_for('doctor_analytics') }}'">
+         <i data-lucide="bar-chart-3"></i>
+         <h3>Analytics</h3>
+      </div>
+
+
+      <div class="card directory" data-url="{{ url_for('doctor_directory') }}" onclick="window.location=this.dataset.url">
+        <i data-lucide="users"></i>
+        <h3>Doctor / Hospital Directory</h3>
+        <p>Find and contact doctors or hospitals easily.</p>
+      </div>
+
+      <div class="card clinic" onclick="window.location='{{ url_for('doctor_clinics') }}'">
+        <i data-lucide="home"></i>
+        <h3>Doctor Clinics</h3>
+        <p>Manage clinic timings and holidays.</p>
+     </div>
+    </section>
+  </main>
+
+</div>
+
+<script>
+lucide.createIcons();
+document.getElementById("greeting").innerText =
+  "Welcome Doctor, {{ username }}";
+document.getElementById("dateTime").innerText =
+  new Date().toLocaleString();
+</script>
+
+</body>
+</html>

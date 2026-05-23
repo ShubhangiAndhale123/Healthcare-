@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Doctor Directory | HealthCare+</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+
+<body>
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2>HealthCare+🏥</h2>
+    <ul>
+      <li>
+        <a href="{{ url_for('doctor_dashboard') }}">
+          Dashboard
+        </a>
+      </li>
+      <li class="active">
+        <a href="{{ url_for('doctor_directory') }}">
+          Doctor Directory
+        </a>
+      </li>
+      <li>
+        <a href="{{ url_for('logout') }}">
+          Logout
+        </a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <header>
+      <h1>Doctor Directory</h1>
+      <p>Update your professional details</p>
+    </header>
+
+    <div class="overview-card">
+
+      <!-- IMPORTANT: enctype added for photo upload -->
+      <form method="POST" enctype="multipart/form-data">
+
+        <!-- Doctor Name -->
+        <label>Doctor Name</label>
+        <input type="text" value="{{ doctor_name }}" readonly>
+
+        <!-- Speciality -->
+        <label>Speciality</label>
+        <input
+          type="text"
+          name="speciality"
+          value="{{ doctor.speciality if doctor else '' }}"
+          required
+        >
+
+        <!-- Hospital -->
+        <label>Hospital Name</label>
+        <input
+          type="text"
+          name="hospital"
+          value="{{ doctor.hospital if doctor else '' }}"
+          required
+        >
+
+        <!-- Location -->
+        <label>Location</label>
+        <input
+          type="text"
+          name="location"
+          value="{{ doctor.location if doctor else '' }}"
+          required
+        >
+
+        <!-- Gender -->
+        <label>Gender</label>
+        <select name="gender" required>
+          <option value="">Select Gender</option>
+          <option value="Male" 
+          {% if doctor and doctor.gender == "Male" %}selected{% endif %}>Male</option>
+          <option value="Female" 
+          {% if doctor and doctor.gender == "Female" %}selected{% endif %}>Female</option>
+        </select>
+
+        <!-- Experience -->
+        <label>Years of Experience</label>
+        <input
+          type="number"
+          name="experience"
+          value="{{ doctor.experience if doctor else '' }}"
+          required
+        >
+
+        <!-- Fees -->
+        <label>Consultation Fees (₹)</label>
+        <input
+          type="number"
+          name="fees"
+          value="{{ doctor.fees if doctor else '' }}"
+          required
+        >
+
+        <!-- Mobile -->
+        <label>Mobile Number</label>
+        <input
+          type="text"
+          name="mobile_no"
+          value="{{ doctor.mobile_no if doctor else session_mobile }}"
+          required
+        >
+
+        <!-- Photo Upload -->
+        <label>Upload Profile Photo</label>
+        <input type="file" name="photo">
+
+        {% if doctor and doctor.photo %}
+        <p>Current Photo:</p>
+        <img 
+          src="{{ url_for('static', filename='uploads/' + doctor.photo) }}" 
+          width="120"
+          style="border-radius:10px; margin-bottom:15px;"
+        >
+        {% endif %}
+
+        <button type="submit">Save</button>
+
+      </form>
+
+    </div>
+
+  </main>
+</div>
+</body>
+</html>

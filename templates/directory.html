@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Directory | HealthCare+</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='directory.css') }}">
+</head>
+
+<body>
+<div class="container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>HealthCare+</h2>
+    <ul>
+      <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+      <li><a href="{{ url_for('overview') }}">Patient Overview</a></li>
+      <li><a href="{{ url_for('appointments') }}">Appointments</a></li>
+      <li><a href="{{ url_for('medicine') }}">Medicine Tracker</a></li>
+      <li><a href="{{ url_for('patient_records') }}">Reports & Records</a></li>
+      <li><a href="{{ url_for('health_analytics') }}">Health Analytics</a></li>
+      <li><a href="{{ url_for('notifications') }}">Notifications</a></li>
+      <li class="active">Doctor Directory</li>
+      <li><a href="{{ url_for('logout') }}">Logout</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <header>
+      <h1>Doctor & Hospital Directory</h1>
+      <p id="dateTime"></p>
+    </header>
+<!-- Search Section -->
+<section class="search-section">
+  <!-- Search Bar -->
+  <input 
+    type="text" 
+    id="searchBar" 
+    class="search-input"
+    placeholder="🔍 Search doctor by name..."
+  >
+
+  <!-- Filters Row -->
+  <div class="filters-row" style="display:flex; gap:10px; margin-top:10px;">
+    
+    <!-- Speciality Input with Datalist -->
+    <input 
+      type="text" 
+      id="specialityFilter" 
+      class="search-input"
+      placeholder="Select or type Speciality"
+      list="specialities"
+    >
+    <datalist id="specialities">
+      {% for doctor in doctors %}
+      <option value="{{ doctor.speciality }}"></option>
+      {% endfor %}
+    </datalist>
+
+    <!-- Location Input with Datalist -->
+    <input 
+      type="text" 
+      id="locationFilter" 
+      class="search-input"
+      placeholder="Select or type Location"
+      list="locations"
+    >
+    <datalist id="locations">
+      {% for doctor in doctors %}
+      <option value="{{ doctor.location }}"></option>
+      {% endfor %}
+    </datalist>
+
+  </div>
+</section>
+
+    <!-- Doctor List -->
+    <section class="doctor-list" id="doctorList">
+
+      {% for doctor in doctors %}
+      <div class="doctor-card">
+
+        <!-- Doctor Photo -->
+        {% if doctor.photo %}
+        <img src="{{ url_for('static', filename='uploads/' + doctor.photo) }}">
+        {% else %}
+        <img src="https://cdn-icons-png.flaticon.com/512/387/387561.png">
+        {% endif %}
+
+        <div class="info">
+
+          <h3>Dr. {{ doctor.name }}</h3>
+
+          {% if doctor.speciality %}
+          <p><b>Speciality:</b> {{ doctor.speciality }}</p>
+          {% endif %}
+
+          {% if doctor.hospital %}
+          <p><b>Hospital:</b> {{ doctor.hospital }}</p>
+          {% endif %}
+
+          {% if doctor.location %}
+          <p><b>Location:</b> {{ doctor.location }}</p>
+          {% endif %}
+
+          {% if doctor.gender %}
+          <p><b>Gender:</b> {{ doctor.gender }}</p>
+          {% endif %}
+
+          {% if doctor.experience %}
+          <p><b>Experience:</b> {{ doctor.experience }} years</p>
+          {% endif %}
+
+          {% if doctor.fees %}
+          <p><b>Consultation Fees:</b> ₹{{ doctor.fees }}</p>
+          {% endif %}
+
+          {% if doctor.rating %}
+          <p><b>Rating:</b> ⭐ {{ doctor.rating }}</p>
+          {% endif %}
+
+          {% if doctor.mobile_no %}
+          <p><b>Contact:</b> {{ doctor.mobile_no }}</p>
+          {% endif %}
+
+          <a href="{{ url_for('appointments', doctor_id=doctor.doctor_id) }}" class="btn">
+            Book Appointment
+          </a>
+
+        </div>
+      </div>
+      {% endfor %}
+
+    </section>
+
+  </main>
+</div>
+
+<!-- Scripts -->
+<script>
+
+  lucide.createIcons();
+
+  // Live Date & Time
+  setInterval(() => {
+    document.getElementById("dateTime").textContent =
+      new Date().toLocaleString();
+  }, 1000);
+
+
+  const searchBar = document.getElementById("searchBar");
+  const specialityFilter = document.getElementById("specialityFilter");
+  const locationFilter = document.getElementById("locationFilter");
+
+  function filterDoctors() {
+
+    const search = searchBar.value.toLowerCase();
+    const speciality = specialityFilter.value.toLowerCase();
+    const location = locationFilter.value.toLowerCase();
+
+    document.querySelectorAll(".doctor-card").forEach(card => {
+
+      const text = card.innerText.toLowerCase();
+
+      if (
+        text.includes(search) &&
+        text.includes(speciality) &&
+        text.includes(location)
+      ) {
+        card.style.display = "flex";
+      } else {
+        card.style.display = "none";
+      }
+
+    });
+  }
+
+  searchBar.addEventListener("input", filterDoctors);
+  specialityFilter.addEventListener("change", filterDoctors);
+  locationFilter.addEventListener("change", filterDoctors);
+
+</script>
+
+</body>
+</html>

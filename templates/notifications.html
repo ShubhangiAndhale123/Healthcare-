@@ -1,0 +1,322 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notifications | HealthCare+</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='notifications.css') }}">
+
+<style>
+
+.notification{
+  display:flex;
+  gap:15px;
+  padding:18px 20px;
+  border-radius:14px;
+  margin-bottom:18px;
+  position:relative;
+  box-shadow:0 6px 18px rgba(0,0,0,0.06);
+}
+
+.notification::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:6px;
+  border-radius:14px 0 0 14px;
+}
+
+.notification i{
+  width:24px;
+  height:24px;
+  margin-top:4px;
+}
+
+.notification h3{
+  margin:0;
+  font-size:16px;
+  font-weight:600;
+}
+
+.notification p{
+  margin:4px 0 6px;
+  color:#444;
+}
+
+.time{
+  font-size:13px;
+  color:#777;
+}
+
+
+.medicine{
+  background:#d5f0fc;
+}
+.medicine::before{ background:#0077b6; }
+.medicine i{ color:#0077b6; }
+
+.appointment{
+  background:#ffe8c8;
+}
+.appointment::before{ background:#f59e0b; }
+.appointment i{ color:#f59e0b; }
+
+.report{
+  background:#e3fcf7;
+}
+.report::before{ background:#22c55e; }
+.report i{ color:#22c55e; }
+
+.refill{
+  background:#ccecf8;
+}
+.refill::before{ background:#800bf5; }
+.refill i{ color:#800bf5;}
+
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <aside class="sidebar">
+    <h2>HealthCare+</h2>
+    <ul>
+      <li><a href="{{ url_for('dashboard') }}"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+      <li><a href="{{ url_for('overview') }}"><i data-lucide="activity"></i> Patient Overview</a></li>
+      <li><a href="{{ url_for('appointments') }}"><i data-lucide="calendar"></i> Appointments</a></li>
+      <li><a href="{{ url_for('medicine') }}"><i data-lucide="pill"></i> Medicine Tracker</a></li>
+      <li><a href="{{ url_for('patient_records') }}"><i data-lucide="file-text"></i> Reports & Records</a></li>
+      <li><a href="{{ url_for('health_analytics') }}"><i data-lucide="bar-chart-3"></i> Health Analytics</a></li>
+      <li class="active"><i data-lucide="bell"></i> Notifications</li>
+      <li><a href="{{ url_for('directory') }}"><i data-lucide="users"></i> Doctor Directory</a></li>
+      <li><a href="{{ url_for('logout') }}"><i data-lucide="log-out"></i> Logout</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+
+    <header>
+      <h1><i data-lucide="bell"></i> Today's Alerts</h1>
+    </header>
+
+    <section class="notifications-section">
+
+      {% for n in notifications %}
+      <div class="notification {{ n.type }}">
+
+        <i data-lucide="
+          {% if n.type=='medicine' %}pill
+          {% elif n.type=='appointment' %}calendar
+          {% elif n.type=='report' %}file-text
+          {% elif n.type=='refill' %}alert-triangle
+          {% endif %}
+        "></i>
+
+        <div>
+          <h3>{{ n.title }}</h3>
+          <p>{{ n.message }}</p>
+          <span class="time">{{ n.time_label }}</span>
+        </div>
+
+      </div>
+      {% endfor %}
+
+      {% if not notifications %}
+        <p>No notifications available.</p>
+      {% endif %}
+
+    </section>
+
+  </main>
+</div>
+
+<script>
+  lucide.createIcons();
+</script>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notifications | HealthCare+</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='notifications.css') }}">
+
+<style>
+
+.notification{
+  display:flex;
+  gap:15px;
+  padding:18px 20px;
+  border-radius:14px;
+  margin-bottom:18px;
+  position:relative;
+  box-shadow:0 6px 18px rgba(0,0,0,0.06);
+}
+
+.notification::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:6px;
+  border-radius:14px 0 0 14px;
+}
+
+.notification i{
+  width:24px;
+  height:24px;
+  margin-top:4px;
+}
+
+.notification h3{
+  margin:0;
+  font-size:16px;
+  font-weight:600;
+}
+
+.notification p{
+  margin:4px 0 6px;
+  color:#444;
+}
+
+.time{
+  font-size:13px;
+  color:#777;
+}
+
+.medicine{
+  background:#d5f0fc;
+}
+.medicine::before{ background:#0077b6; }
+.medicine i{ color:#0077b6; }
+
+.appointment{
+  background:#ffe8c8;
+}
+.appointment::before{ background:#f59e0b; }
+.appointment i{ color:#f59e0b; }
+
+.report{
+  background:#e3fcf7;
+}
+.report::before{ background:#22c55e; }
+.report i{ color:#22c55e; }
+
+.refill{
+  background:#ccecf8;
+}
+.refill::before{ background:#800bf5; }
+.refill i{ color:#800bf5;}
+
+</style>
+
+</head>
+
+<body>
+<div class="container">
+
+  <aside class="sidebar">
+    <h2>HealthCare+</h2>
+    <ul>
+      <li><a href="{{ url_for('dashboard') }}"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+      <li><a href="{{ url_for('overview') }}"><i data-lucide="activity"></i> Patient Overview</a></li>
+      <li><a href="{{ url_for('appointments') }}"><i data-lucide="calendar"></i> Appointments</a></li>
+      <li><a href="{{ url_for('medicine') }}"><i data-lucide="pill"></i> Medicine Tracker</a></li>
+      <li><a href="{{ url_for('patient_records') }}"><i data-lucide="file-text"></i> Reports & Records</a></li>
+      <li><a href="{{ url_for('health_analytics') }}"><i data-lucide="bar-chart-3"></i> Health Analytics</a></li>
+      <li class="active"><i data-lucide="bell"></i> Notifications</li>
+      <li><a href="{{ url_for('directory') }}"><i data-lucide="users"></i> Doctor Directory</a></li>
+      <li><a href="{{ url_for('logout') }}"><i data-lucide="log-out"></i> Logout</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+
+```
+<header>
+  <h1><i data-lucide="bell"></i> Today's Alerts</h1>
+</header>
+
+<section class="notifications-section">
+
+  {% for n in notifications %}
+  <div class="notification {{ n.type }}">
+
+    <i data-lucide="
+      {% if n.type=='medicine' %}pill
+      {% elif n.type=='appointment' %}calendar
+      {% elif n.type=='report' %}file-text
+      {% elif n.type=='refill' %}alert-triangle
+      {% endif %}
+    "></i>
+
+    <div>
+      <h3>{{ n.title }}</h3>
+      <p>{{ n.message }}</p>
+      <span class="time">{{ n.time_label }}</span>
+    </div>
+
+  </div>
+  {% endfor %}
+
+  {% if not notifications %}
+    <p>No notifications available.</p>
+  {% endif %}
+
+</section>
+```
+
+  </main>
+</div>
+
+<!-- Notification Sounds -->
+
+<audio id="medicineSound" src="{{ url_for('static', filename='sounds/medicine.mp3') }}"></audio> <audio id="appointmentSound" src="{{ url_for('static', filename='sounds/appointment.mp3') }}"></audio> <audio id="reportSound" src="{{ url_for('static', filename='sounds/report.mp3') }}"></audio>
+
+<script>
+  lucide.createIcons();
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+    // Medicine Sound
+    if(document.querySelector(".notification.medicine")){
+        document.getElementById("medicineSound").play();
+        return;
+    }
+
+    // Appointment Sound
+    if(document.querySelector(".notification.appointment")){
+        document.getElementById("appointmentSound").play();
+        return;
+    }
+
+    // Report Sound
+    if(document.querySelector(".notification.report")){
+        document.getElementById("reportSound").play();
+        return;
+    }
+
+});
+</script>
+
+</body>
+</html>

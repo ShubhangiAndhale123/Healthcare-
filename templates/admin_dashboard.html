@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard | HealthCare+</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+
+<body>
+<div class="container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>HealthCare+🏥</h2>
+    <ul>
+      <li class="active"><i data-lucide="layout-dashboard"></i> Dashboard</li>
+      <li><a href="{{ url_for('admin_users') }}"><i data-lucide="users"></i> Manage Users</a></li>
+      <li><a href="{{ url_for('admin_doctors') }}"><i data-lucide="user-cog"></i> Doctors</a></li>
+      <li><a href="{{ url_for('admin_patient_records') }}"><i data-lucide="database"></i> Records</a></li>
+      <li><a href="{{ url_for('admin_analytics') }}"><i data-lucide="bar-chart-3"></i> Analytics</a></li>
+       <li><a href="{{ url_for('admin_system_health') }}"><i data-lucide="activity"></i> System Health</a></li>
+      <li><a href="{{ url_for('logout') }}"><i data-lucide="log-out"></i> Logout</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header>
+      <h1 id="greeting"></h1>
+      <p id="dateTime"></p>
+    </header>
+
+    <section class="dashboard-grid">
+      <!-- Total Users Card -->
+      <div class="card" onclick="window.location='{{ url_for('admin_users') }}'">
+        <i data-lucide="users" style="font-size:28px;"></i>
+        <h3>Total Users</h3>
+        <p>{{ total_users }} Registered</p>
+      </div>
+
+      <!-- Doctors Card -->
+      <div class="card" onclick="window.location='{{ url_for('admin_doctors') }}'">
+        <i data-lucide="user-cog"></i>
+        <h3>Doctors</h3>
+        <p>{{ total_doctors }} Doctors</p>
+      </div>
+
+      <!-- System Health Card -->
+      <div class="card" onclick="window.location='{{ url_for('admin_system_health') }}'">
+        <i data-lucide="activity"></i>
+        <h3>System Health</h3>
+        <p class="status healthy">● Healthy</p>
+      </div>
+
+      <!-- Analytics Card -->
+      <div class="card" onclick="window.location='{{ url_for('admin_analytics') }}'">
+        <i data-lucide="bar-chart-3"></i>
+        <h3>Analytics</h3>
+        <p>View Dashboard</p>
+      </div>
+
+      <!-- Records Card -->
+      <div class="card" onclick="window.location='{{ url_for('admin_patient_records') }}'">
+        <i data-lucide="database"></i>
+        <h3>Records</h3>
+        <p>View Records</p>
+      </div>
+    </section>
+  </main>
+
+</div>
+
+<script>
+lucide.createIcons();
+document.getElementById("greeting").innerText =
+  "Welcome Admin, {{ username }}";
+document.getElementById("dateTime").innerText =
+  new Date().toLocaleString();
+</script>
+
+</body>
+</html>

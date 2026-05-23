@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointments | HealthCare+</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='appointments.css') }}">
+  <style>
+    
+    .btn-view {
+         display: inline-block;
+         padding: 6px 12px;
+         background-color: #0077b6;
+         color: #fff;
+         text-decoration: none;
+         border-radius: 6px;
+         font-size: 14px;
+         transition: 0.3s;
+    }
+
+    .btn-view:hover {
+         background-color: #0099cc;
+         box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>HealthCare+</h2>
+    <ul>
+      <li><a href="{{ url_for('dashboard') }}"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+      <li><a href="{{ url_for('overview') }}"><i data-lucide="activity"></i> Patient Overview</a></li>
+      <li class="active"><i data-lucide="calendar"></i> Appointments</li>
+      <li><a href="{{ url_for('medicine') }}"><i data-lucide="pill"></i> Medicine Tracker</a></li>
+      <li><a href="{{ url_for('patient_records') }}"><i data-lucide="file-text"></i> Reports & Records</a></li>
+      <li><a href="{{ url_for('health_analytics') }}"><i data-lucide="bar-chart-3"></i> Health Analytics</a></li>
+      <li><a href="{{ url_for('notifications') }}"><i data-lucide="bell"></i> Notifications</a></li>
+      <li><a href="{{ url_for('directory') }}"><i data-lucide="users"></i> Doctor Directory</a></li>
+      <li><a href="{{ url_for('logout') }}"><i data-lucide="log-out"></i> Logout</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <header>
+      <h1><i data-lucide="calendar"></i> Manage Appointments</h1>
+      <p id="dateTime"></p>
+    </header>
+
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+
+    <section class="appointment-form">
+      <h2>Book an Appointment</h2>
+
+      <form method="POST" action="{{ url_for('book_appointment') }}">
+
+      
+        <div class="form-group">
+          <label>Select Doctor</label>
+   <select name="doctor_id" required>
+  <option value="">Choose Doctor</option>
+  {% for doctor in doctors %}
+    <option value="{{ doctor.doctor_id }}"
+      {% if selected_doctor_id == doctor.doctor_id %}
+        selected
+      {% endif %}
+    >
+      Dr. {{ doctor.name }} ({{ doctor.speciality }})
+    </option>
+  {% endfor %}
+</select>
+
+    
+        <div class="form-group">
+          <label>Select Date</label>
+          <input type="date" name="date" required>
+        </div>
+
+       <div class="form-group">
+  <label>Select Time</label>
+  <select id="timeSelect" name="appointment_time" required>
+    <option value="">Select Time</option>
+  </select>
+</div>
+
+       
+        <div class="form-group">
+          <label>Reason for Visit</label>
+          <input type="text" name="reason" placeholder="e.g. Routine Checkup" required>
+        </div>
+
+        <button type="submit" class="btn btn-book">
+          Book Appointment
+        </button>
+      </form>
+    </section>
+
+  
+    <section class="appointments-list">
+      <h2>Upcoming Appointments</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Doctor</th>
+            <th>Reason</th>
+            <th>Status</th>
+             <th>Prescription</th>
+
+          </tr>
+        </thead>
+        <tbody>
+          {% if upcoming_appointments %}
+            {% for a in upcoming_appointments %}
+              <tr>
+                <td>{{ a.appointment_date }}</td>
+                <td>{{ a.appointment_time }}</td>
+                <td>Dr. {{ a.doctor_name }}</td>
+                <td>{{ a.reason }}</td>
+                <td>
+  <span class="status upcoming">{{ a.status }}</span>
+</td>
+
+<td data-label="Prescription">
+  {% if a.prescription_file %}
+    <a href="{{ url_for('static', filename=a.prescription_file) }}" target="_blank" class="btn-view">
+      View 
+    </a>
+    <div class="medicines-text">{{ a.medicines }}</div>
+  {% else %}
+    -
+  {% endif %}
+</td>
+
+              </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="5" style="text-align:center;">No upcoming appointments</td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+</div>
+
+<script>
+lucide.createIcons();
+
+const dateTime = document.getElementById("dateTime");
+setInterval(() => {
+  dateTime.textContent = new Date().toLocaleString();
+}, 1000);
+</script>
+
+<script>
+var clinic = JSON.parse('{{ clinic | tojson | safe }}' || 'null');
+
+function generateTimeSlots(start, end) {
+    const slots = [];
+
+    let current = new Date(`1970-01-01T${start}`);
+    const close = new Date(`1970-01-01T${end}`);
+
+    while (current < close) {
+
+        let hours = current.getHours();
+        let minutes = current.getMinutes();
+
+        // skip 12:30 to 1:30
+        if (hours === 12 && minutes === 30) {
+            current.setHours(13);
+            current.setMinutes(30);
+            continue;
+        }
+
+        // skip 4:00 to 5:00
+        if (hours === 16 && minutes === 0) {
+            current.setHours(17);
+            current.setMinutes(0);
+            continue;
+        }
+
+        slots.push(current.toLocaleTimeString([], {
+            hour: '2-digit',
+            minute: '2-digit'
+        }));
+
+        current.setMinutes(current.getMinutes() + 30);
+    }
+
+    return slots;
+}
+
+// populate times
+function populateTimes() {
+    if (!clinic) return;
+
+    const select = document.getElementById("timeSelect");
+    select.innerHTML = '<option value="">Select Time</option>';
+
+    const slots = generateTimeSlots(clinic.start_time, clinic.close_time);
+
+    slots.forEach(t => {
+        let opt = document.createElement("option");
+        opt.value = t;
+        opt.textContent = t;
+        select.appendChild(opt);
+    });
+}
+
+// validate holiday
+document.querySelector("input[name='date']").addEventListener("change", function () {
+
+    if (!clinic) return;
+
+    const selectedDate = new Date(this.value);
+    const day = selectedDate.toLocaleString('en-US', { weekday: 'short' });
+
+    if (clinic.weekly_holidays) {
+        const holidays = clinic.weekly_holidays.split(",");
+        if (holidays.includes(day)) {
+            alert("Doctor is on holiday");
+            this.value = "";
+            return;
+        }
+    }
+
+    if (clinic.optional_dates) {
+        const optional = clinic.optional_dates.split(",");
+        if (optional.includes(this.value)) {
+            alert("Doctor not available on this date");
+            this.value = "";
+            return;
+        }
+    }
+});
+
+// load on page start
+populateTimes();
+</script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Doctors | Admin - HealthCare+</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Global */
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background: #f5f5f5;
+      color: #333;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: #1f2937;
+      color: #fff;
+      padding: 20px;
+    }
+    .sidebar h2 {
+      margin-bottom: 30px;
+      font-size: 22px;
+    }
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+    .sidebar ul li {
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+    }
+    .sidebar ul li i {
+      margin-right: 10px;
+    }
+    .sidebar ul li a, .sidebar ul li.active {
+      color: #fff;
+      font-weight: 500;
+      padding: 6px 8px;
+      border-radius: 5px;
+      display: block;
+    }
+    .sidebar ul li.active {
+      background: #2563eb;
+    }
+    .sidebar ul li a:hover {
+      background: #374151;
+    }
+
+    /* Main content */
+    .main-content {
+      flex: 1;
+      padding: 30px;
+      background: #f5f5f5;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    header p {
+      margin-top: 5px;
+      color: #6b7280;
+    }
+
+    /* Table styling */
+    .table-section {
+      margin-top: 20px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 15px 20px;
+      text-align: left;
+    }
+    thead {
+      background: #2563eb;
+      color: #fff;
+      font-weight: 600;
+    }
+    tbody tr {
+      border-bottom: 1px solid #e5e7eb;
+      transition: background 0.2s;
+    }
+    tbody tr:hover {
+      background: #f3f4f6;
+    }
+    td {
+      font-size: 14px;
+      color: #374151;
+    }
+
+    /* Responsive */
+    @media screen and (max-width: 768px) {
+      th, td { padding: 12px 10px; font-size: 13px; }
+    }
+    @media screen and (max-width: 480px) {
+      th, td { padding: 10px 8px; font-size: 12px; }
+      header h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>HealthCare+ Admin</h2>
+    <ul>
+      <li><a href="{{ url_for('admin_dashboard') }}"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+      <li class="active"><i data-lucide="user-cog"></i> Doctors</li>
+      <li><a href="{{ url_for('logout') }}"><i data-lucide="log-out"></i> Logout</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main-content">
+    <header>
+      <h1>Doctors Directory</h1>
+      <p id="dateTime"></p>
+    </header>
+
+    <section class="table-section">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Specialty</th>
+            <th>Hospital</th>
+            <th>Mobile No</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for doctor in doctors %}
+          <tr>
+            <td>Dr. {{ doctor.name }}</td>
+            <td>{{ doctor.speciality }}</td>
+            <td>{{ doctor.hospital }}</td>
+            <td>{{ doctor.mobile_no }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  lucide.createIcons();
+
+  setInterval(() => {
+    document.getElementById("dateTime").textContent = new Date().toLocaleString();
+  }, 1000);
+</script>
+
+</body>
+</html>

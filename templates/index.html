@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome | HealthCare+</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+  <style>
+   
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      color: #fff;
+      background: url("{{ url_for('static', filename='home_bg.jpg') }}");
+      background-size: cover;              
+      background-attachment: fixed;        
+      position: relative;
+      overflow-y: auto;
+    }
+
+  
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 119, 182, 0.6); 
+      z-index: 0;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      height: 100vh;
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hero-buttons a {
+      text-decoration: none;
+      background-color: #fff;
+      color: #0077b6;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .hero-buttons a:hover {
+      background-color: #e0f7ff;
+    }
+
+    .features {
+      background: #fff;
+      color: #333;
+      padding: 60px 20px;
+      text-align: center;
+      z-index: 1;
+      position: relative;
+    }
+
+    .features h2 {
+      color: #0077b6;
+      margin-bottom: 40px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background-color: #f8f9fa;
+      border-radius: 14px;
+      padding: 30px 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      transition: 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    }
+
+    .feature-card i {
+      color: #0077b6;
+      width: 32px;
+      height: 32px;
+      margin-bottom: 15px;
+    }
+
+    .feature-card h3 {
+      margin-bottom: 10px;
+      color: #0077b6;
+    }
+
+    footer {
+      background-color: #0077b6;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+ 
+  <div class="overlay"></div>
+
+
+  <section class="hero">
+    <h1>Welcome to HealthCare+🏥</h1>
+    <p>🩺 Track medicines, book appointments, and live stress-free life..🩺❤️</p>
+
+    <div class="hero-buttons">
+      <a href="{{ url_for('login') }}">Log In</a>
+      <a href="{{ url_for('signup') }}">Sign Up</a>
+    </div>
+  </section>
+
+  <section class="features">
+    <h2>Our Key Features</h2>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <i data-lucide="calendar"></i>
+        <h3>Appointments</h3>
+        <p>Schedule, manage, and track your doctor visits effortlessly.</p>
+      </div>
+
+      <div class="feature-card">
+        <i data-lucide="pill"></i>
+        <h3>Medicine Tracker</h3>
+        <p>Stay on top of your medications and never miss a dose again.</p>
+      </div>
+
+      <div class="feature-card">
+        <i data-lucide="file-text"></i>
+        <h3>Medical Records</h3>
+        <p>Access your reports and prescriptions anytime, anywhere.</p>
+      </div>
+
+      <div class="feature-card">
+        <i data-lucide="bar-chart-3"></i>
+        <h3>Health Analytics</h3>
+        <p>Visualize your health progress with real-time data insights.</p>
+      </div>
+
+      <div class="feature-card">
+        <i data-lucide="bell"></i>
+        <h3>Smart Alerts</h3>
+        <p>Get notified about appointments, medicine refills, and checkups.</p>
+      </div>
+
+      <div class="feature-card">
+        <i data-lucide="users"></i>
+        <h3>Doctor Directory</h3>
+        <p>Find and connect with the best specialists in your city.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 HealthCare+ | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Medicine Tracker | HealthCare+</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='medicine.css') }}">
+
+  <style>
+    .status {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-weight: 500;
+      font-size: 14px;
+      display: inline-block;
+    }
+
+    .status-taken {
+      background: #e6f7ed;
+      color: #1e7f4f;
+    }
+
+    .status-missed {
+      background: #fdeaea;
+      color: #b91c1c;
+    }
+
+    .status-pending {
+      background: #fff4e5;
+      color: #b45309;
+    }
+
+    .status-completed {
+      background: #e0e0e0;
+      color: #6b7280;
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>HealthCare+</h2>
+    <ul>
+      <li><a href="{{ url_for('dashboard') }}"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+      <li><a href="{{ url_for('overview') }}"><i data-lucide="activity"></i> Patient Overview</a></li>
+      <li><a href="{{ url_for('appointments') }}"><i data-lucide="calendar"></i> Appointments</a></li>
+      <li class="active"><i data-lucide="pill"></i> Medicine Tracker</li>
+      <li><a href="{{ url_for('patient_records') }}"><i data-lucide="file-text"></i> Reports & Records</a></li>
+      <li><a href="{{ url_for('health_analytics') }}"><i data-lucide="bar-chart-3"></i> Health Analytics</a></li>
+      <li><a href="{{ url_for('logout') }}"><i data-lucide="log-out"></i> Logout</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header>
+      <h1><i data-lucide="pill"></i> Medicine Tracker</h1>
+      <p>Medicines prescribed by your doctor. Reply <b>YES / NO</b> to SMS reminders.</p>
+    </header>
+
+    <!-- Medicine List -->
+    <section class="medicine-list">
+      <h2>My Prescribed Medicines</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Medicine</th>
+            <th>Dosage</th>
+            <th>Time</th>
+            <th>Duration</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="medicine-list">
+          {% if medicines %}
+            {% for m in medicines %}
+            <tr>
+              <td>{{ m.name }}</td>
+              <td>{{ m.dosage }}</td>
+              <td>{{ m.time.replace(",", ", ") }}</td>
+              <td>{{ m.duration }}</td>
+              <td>
+                {% if m.status == "TAKEN" %}
+                  <span class="status status-taken">Taken</span>
+                {% elif m.status == "MISSED" %}
+                  <span class="status status-missed">Missed</span>
+                {% elif m.status == "COMPLETED" %}
+                  <span class="status status-completed">Completed</span>
+                {% else %}
+                  <span class="status status-pending">Pending</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="5">No medicines prescribed yet.</td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+</div>
+
+<script>
+  lucide.createIcons();
+
+  // Live refresh of medicine table
+  async function refreshMedicineTable() {
+      const response = await fetch("/api/medicine_status");
+      const medicines = await response.json();
+
+      const tbody = document.getElementById("medicine-list");
+      tbody.innerHTML = "";  // Clear existing rows
+
+      if (medicines.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5">No medicines prescribed yet.</td></tr>';
+          return;
+      }
+
+      medicines.forEach(m => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+              <td>${m.medicine_name}</td>
+              <td>${m.dosage}</td>
+              <td>${m.time_slot.replace(/,/g, ", ")}</td>
+              <td>${m.duration} Days</td>
+              <td>
+                  <span class="status ${m.status === 'TAKEN' ? 'status-taken' : m.status === 'MISSED' ? 'status-missed' : m.status === 'COMPLETED' ? 'status-completed' : 'status-pending'}">
+                      ${m.status.charAt(0) + m.status.slice(1).toLowerCase()}
+                  </span>
+              </td>
+          `;
+          tbody.appendChild(tr);
+      });
+  }
+
+  // Refresh every 10 seconds
+  setInterval(refreshMedicineTable, 10000);
+  refreshMedicineTable(); // initial load
+</script>
+
+</body>
+</html>

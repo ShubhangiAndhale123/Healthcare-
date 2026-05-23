@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quick Prescription | HealthCare+</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+
+  <style>
+    .medicine-box {
+      width: 100%;
+      min-height: 160px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 2px dashed #0099cc;
+      font-size: 15px;
+      line-height: 1.6;
+      background: #f9fdff;
+      resize: vertical;
+    }
+
+    .medicine-box:focus {
+      outline: none;
+      border-color: #0077b6;
+      background: #ffffff;
+      box-shadow: 0 0 10px rgba(0, 153, 204, 0.25);
+    }
+
+    .medicine-label {
+      font-weight: 600;
+      color: #0077b6;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .form-container {
+      flex: 1;
+      padding: 30px 40px;
+      height: 100vh;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 14px;
+      margin: 20px;
+    }
+
+    form input[type="file"] {
+      width: 100%;
+      margin-bottom: 15px;
+    }
+
+    form button {
+      padding: 10px 20px;
+      background: #0077b6;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>HealthCare+🏥</h2>
+    <ul>
+      <li><a href="{{ url_for('doctor_dashboard') }}"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+      <li><a href="{{ url_for('doctor_appointments') }}"><i data-lucide="calendar"></i> Appointments</a></li>
+      <li class="active"><i data-lucide="file-plus"></i> Prescriptions</li>
+      <li><a href="{{ url_for('logout') }}"><i data-lucide="log-out"></i> Logout</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="form-container">
+    <h2>💊 Write Prescription</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+      <!-- Patient (AUTO FETCHED) -->
+      <label class="medicine-label">Patient</label>
+      <input type="text"
+             class="medicine-box"
+             style="min-height:auto;"
+             value="{{ appointment.name }} ({{ appointment.phone_no }})"
+             readonly>
+
+      <!-- Hidden IDs -->
+      <input type="hidden" name="patient_id" value="{{ appointment.patient_id }}">
+      <input type="hidden" name="appointment_id" value="{{ appointment_id }}">
+
+      <!-- Medicines -->
+      <label class="medicine-label">Medicines & Instructions</label>
+      <textarea
+        name="medicines"
+        class="medicine-box"
+        placeholder="Example:
+Paracetamol 500mg – Morning & Night
+Cetirizine – Night only"
+        required></textarea>
+
+      <!-- File -->
+      <!-- <label class="medicine-label">Upload Prescription (Optional)</label>
+      <input type="file" name="prescription_file"> -->
+
+      <button type="submit">Save Prescription</button>
+    </form>
+
+  </div>
+</div>
+
+<script>
+  lucide.replace();
+</script>
+
+</body>
+</html>

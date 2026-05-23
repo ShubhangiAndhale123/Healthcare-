@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Patient Profile | HealthCare+</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='patient_profile.css') }}">
+</head>
+
+<body>
+
+  <div class="form-container">
+    <h2>Complete Your Profile</h2>
+
+    <form method="POST">
+
+      <label>Age</label>
+      <input
+        type="number"
+        name="age"
+        required
+        value="{{ profile.age if profile else '' }}"
+      >
+
+      <label>Gender</label>
+      <select name="gender" required>
+        <option value="">Select Gender</option>
+        <option value="Male" {{ 'selected' if profile and profile.gender == 'Male' else '' }}>Male</option>
+        <option value="Female" {{ 'selected' if profile and profile.gender == 'Female' else '' }}>Female</option>
+        <option value="Other" {{ 'selected' if profile and profile.gender == 'Other' else '' }}>Other</option>
+      </select>
+
+      <label>Blood Group</label>
+      <input
+        type="text"
+        name="blood_group"
+        required
+        placeholder="e.g. O+"
+        value="{{ profile.blood_group if profile else '' }}"
+      >
+
+      <button type="submit" class="btn">Save Profile</button>
+    </form>
+  </div>
+
+</body>
+</html>

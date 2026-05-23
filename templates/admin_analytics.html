@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Analytics | HealthCare+</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+  <style>
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .analytics-card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .analytics-card h3 {
+      margin-top: 10px;
+      font-size: 16px;
+    }
+    .charts {
+      margin-top: 40px;
+    }
+    .chart-box {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+      margin-bottom: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>HealthCare+ Admin</h2>
+      <ul>
+        <li><a href="{{ url_for('admin_dashboard') }}"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+        <li class="active"><i data-lucide="bar-chart-3"></i> Analytics</li>
+        <li><a href="{{ url_for('admin_users') }}"><i data-lucide="users"></i> Users</a></li>
+        <li><a href="{{ url_for('admin_doctors') }}"><i data-lucide="user-cog"></i> Doctors</a></li>
+        <li><a href="{{ url_for('admin_patient_records') }}"><i data-lucide="database"></i> Records</a></li>
+        <li><a href="{{ url_for('admin_system_health') }}"><i data-lucide="activity"></i> System Health</a></li>
+        <li><a href="{{ url_for('logout') }}"><i data-lucide="log-out"></i> Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header>
+        <h1><i data-lucide="bar-chart-3"></i> Admin Analytics</h1>
+        <p id="dateTime"></p>
+      </header>
+
+      <!-- Summary Cards -->
+      <section class="analytics-grid">
+        <div class="analytics-card">
+          <i data-lucide="users" style="font-size:28px;"></i>
+          <h3>Total Users: {{ total_users }}</h3>
+        </div>
+        <div class="analytics-card">
+          <i data-lucide="user-cog" style="font-size:28px;"></i>
+          <h3>Doctors: {{ total_doctors }}</h3>
+        </div>
+        <div class="analytics-card">
+          <i data-lucide="activity" style="font-size:28px;"></i>
+          <h3>Patients: {{ total_patients }}</h3>
+        </div>
+        <div class="analytics-card">
+          <i data-lucide="check-circle" style="font-size:28px;"></i>
+          <h3>Completed Appointments: {{ completed_appointments }}</h3>
+        </div>
+        <div class="analytics-card">
+          <i data-lucide="calendar" style="font-size:28px;"></i>
+          <h3>Upcoming Appointments: {{ upcoming_appointments }}</h3>
+        </div>
+      </section>
+
+      <!-- Charts -->
+      <section class="charts">
+        <div class="chart-box">
+          <h2>Appointments Per Month</h2>
+          <canvas id="apptChart"></canvas>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // ===== Live date & time =====
+    function updateDateTime() {
+      const dtElem = document.getElementById("dateTime");
+      dtElem.textContent = new Date().toLocaleString();
+    }
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+
+    // ===== Appointments per Month Chart =====
+    const ctx = document.getElementById('apptChart').getContext('2d');
+    const apptChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: {{ month_labels|tojson }},
+        datasets: [{
+          label: 'Appointments',
+          data: {{ appt_counts|tojson }},
+          borderColor: '#0077b6',
+          backgroundColor: '#0099cc33',
+          fill: true,
+          tension: 0.4
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { beginAtZero: true, precision: 0 }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

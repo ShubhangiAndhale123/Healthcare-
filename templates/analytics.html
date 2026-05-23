@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Analytics | HealthCare+</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='analytics.css') }}">
+</head>
+<body>
+  <div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>HealthCare+</h2>
+      <ul>
+        <li><a href="{{ url_for('dashboard') }}"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+        <li><a href="{{ url_for('overview') }}"><i data-lucide="activity"></i> Patient Overview</a></li>
+        <li><a href="{{ url_for('appointments') }}"><i data-lucide="calendar"></i> Appointments</a></li>
+        <li><a href="{{ url_for('medicine') }}"><i data-lucide="pill"></i> Medicine Tracker</a></li>
+        <li><a href="{{ url_for('patient_records') }}"><i data-lucide="file-text"></i> Reports & Records</a></li>
+        <li class="active"><i data-lucide="bar-chart-3"></i> Health Analytics</li>
+        <li><a href="{{ url_for('notifications') }}"><i data-lucide="bell"></i> Notifications</a></li>
+        <li><a href="{{ url_for('directory') }}"><i data-lucide="users"></i> Doctor Directory</a></li>
+        <li><a href="{{ url_for('logout') }}"><i data-lucide="log-out"></i> Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header>
+        <h1><i data-lucide="bar-chart-3"></i> Health Analytics</h1>
+        <p id="dateTime"></p>
+      </header>
+
+      <!-- Summary Cards -->
+      <section class="summary-cards">
+        <div class="card">
+          <i data-lucide="activity"></i>
+          <h3>Appointments Done</h3>
+          <p>{{ appointments_done }}</p>
+        </div>
+        <div class="card">
+          <i data-lucide="pill"></i>
+          <h3>Active Medicines</h3>
+          <p>{{ active_meds }}</p>
+        </div>
+        <div class="card">
+          <i data-lucide="heart-pulse"></i>
+          <h3>Checkups This Month</h3>
+          <p>{{ checkups_this_month }}</p>
+        </div>
+      </section>
+
+      <!-- Charts -->
+      <section class="charts">
+        <div class="chart-box">
+          <h2>Weekly Medicine Intake</h2>
+          <canvas id="medicineChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+          <h2>Appointments per Month</h2>
+          <canvas id="appointmentChart"></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // Live date & time
+    const dateTime = document.getElementById("dateTime");
+    setInterval(() => {
+      dateTime.textContent = new Date().toLocaleString();
+    }, 1000);
+
+    // Weekly Medicine Intake Chart
+    const medicineChart = new Chart(document.getElementById('medicineChart'), {
+      type: 'bar',
+      data: {
+        labels: {{ weekly_labels|tojson }},
+        datasets: [{
+          label: 'Pills Taken',
+          data: {{ weekly_data|tojson }},
+          backgroundColor: '#0077b6'
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { beginAtZero: true, precision:0 }
+        }
+      }
+    });
+
+  // Appointments per Month Chart (REAL DATA)
+  const appointmentChart = new Chart(
+    document.getElementById('appointmentChart'),
+    {
+      type: 'line',
+      data: {
+        labels: {{ monthly_labels | tojson }},
+        datasets: [{
+          label: 'Appointments',
+          data: {{ monthly_data | tojson }},
+          borderColor: '#0077b6',
+          backgroundColor: '#0099cc33',
+          fill: true,
+          tension: 0.4
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { beginAtZero: true, precision: 0 }
+        }
+      }
+    }
+  );
+
+  </script>
+</body>
+</html>

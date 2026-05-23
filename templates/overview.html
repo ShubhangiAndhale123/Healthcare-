@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Overview | HealthCare+</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='overview.css') }}">
+</head>
+
+<body>
+  <div class="container">
+
+   
+      <aside class="sidebar">
+      <h2>HealthCare+🏥</h2>
+      <ul>
+        <li><a href="{{ url_for('dashboard') }}"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+        <li class="active"><i data-lucide="activity"></i> Patient Overview</li>
+        <li><a href="{{ url_for('appointments') }}"><i data-lucide="calendar"></i> Appointments</a></li>
+        <li><a href="{{ url_for('medicine') }}"><i data-lucide="pill"></i> Medicine Tracker</a></li>
+        <li><a href="{{ url_for('patient_records') }}"><i data-lucide="file-text"></i> Reports & Records</a></li>
+        <li><a href="{{ url_for('health_analytics') }}"><i data-lucide="bar-chart-3"></i> Health Analytics</a></li>
+        <li><a href="{{ url_for('notifications') }}"><i data-lucide="bell"></i> Notifications</a></li>
+        <li><a href="{{ url_for('directory') }}"><i data-lucide="users"></i> Doctor Directory</a></li>
+        <li><a href="{{ url_for('logout') }}"><i data-lucide="log-out"></i> Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <header>
+        <h1>Patient Overview</h1>
+      </header>
+
+      <section class="overview-section">
+
+        <div class="overview-card">
+          <h2>👤 Personal Information</h2>
+          <p><strong>Name:</strong> {{ patient.name }}</p>
+          <p><strong>Mobile:</strong> {{ patient.phone_no }}</p>
+          <p><strong>Age:</strong> {{ patient.age or 'Not updated' }}</p>
+          <p><strong>Blood Group:</strong> {{ patient.blood_group or 'Not updated' }}</p>
+          <p><strong>Gender:</strong> {{ patient.gender or 'Not updated' }}</p>
+
+          <a href="{{ url_for('patient_profile') }}" class="edit-btn">✏️ Edit Profile</a>
+
+        </div>
+
+        <div class="overview-card">
+          <h2>⚕️ Vital Signs</h2>
+          <p>Heart Rate: <strong>78 bpm</strong></p>
+          <p>Blood Pressure: <strong>120/80 mmHg</strong></p>
+          <p>Temperature: <strong>98.3°F</strong></p>
+          <p>Oxygen Level: <strong>98%</strong></p>
+        </div>
+        
+<div class="overview-card">
+  <h2>📝 Recent Activity</h2>
+
+  <div class="scrollable-list">
+    <ul>
+      {% for a in recent_appointments %}
+        <li>✔ Appointment booked with Dr. {{ a.doctor_name }} on {{ a.date.strftime('%d-%m-%Y') }}</li>
+      {% endfor %}
+
+      {% for p in recent_prescriptions %}
+        <li>💊 Prescription uploaded on {{ p.date.strftime('%d-%m-%Y') }}</li>
+      {% endfor %}
+
+      {% for r in recent_reports %}
+        <li>📄 Report uploaded on {{ r.date.strftime('%d-%m-%Y') }}</li>
+      {% endfor %}
+      
+    </ul>
+  </div>
+</div>
+
+<div class="overview-card">
+  <h2>💊 Current Medication</h2>
+
+  {% if current_medicines %}
+    <div class="scrollable-list">
+      <ul>
+        {% for med in current_medicines %}
+          <li>✔ {{ med }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% else %}
+    <p>No medicines prescribed yet</p>
+  {% endif %}
+</div>
+
+
+      </section>
+    </main>
+
+  </div>
+
+  <script> lucide.createIcons(); </script>
+
+</body>
+</html>

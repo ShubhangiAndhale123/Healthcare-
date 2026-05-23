@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | HealthCare+</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+  <div class="container">
+
+    <aside class="sidebar">
+      <h2>HealthCare+🏥</h2>
+      <ul>
+        <li class="active"><i data-lucide="layout-dashboard"></i> Dashboard</li>
+        <li><a href="{{ url_for('overview') }}"><i data-lucide="activity"></i> Patient Overview</a></li>
+        <li><a href="{{ url_for('appointments') }}"><i data-lucide="calendar"></i> Appointments</a></li>
+        <li><a href="{{ url_for('medicine') }}"><i data-lucide="pill"></i> Medicine Tracker</a></li>
+        <li><a href="{{ url_for('patient_records') }}"><i data-lucide="file-text"></i> Reports & Records</a></li>
+        <li><a href="{{ url_for('health_analytics') }}"><i data-lucide="bar-chart-3"></i> Health Analytics</a></li>
+        <li><a href="{{ url_for('notifications') }}"><i data-lucide="bell"></i> Notifications</a></li>
+        <li><a href="{{ url_for('directory') }}"><i data-lucide="users"></i> Doctor Directory</a>
+        <li><a href="{{ url_for('logout') }}"><i data-lucide="log-out"></i> Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <header>
+        <h1 id="greeting">Welcome!</h1>
+        <p id="dateTime"></p>
+      </header>
+
+      <section class="dashboard-grid">
+
+       <div class="card overview" data-url="{{ url_for('overview') }}" onclick="window.location=this.dataset.url">
+  <i data-lucide="activity"></i>
+  <h3>Patient Overview</h3>
+  <p>Check your health summary, vitals, and recent activity.</p>
+</div>
+
+<div class="card appointments" data-url="{{ url_for('appointments') }}" onclick="window.location=this.dataset.url">
+  <i data-lucide="calendar"></i>
+  <h3>Appointments</h3>
+  <p>Book or view upcoming consultations.</p>
+</div>
+
+<div class="card medicine" data-url="{{ url_for('medicine') }}" onclick="window.location=this.dataset.url">
+  <i data-lucide="pill"></i>
+  <h3>Medicine Tracker</h3>
+  <p>Track your daily doses and reminders.</p>
+</div>
+
+<div class="card records" data-url="{{ url_for('patient_records') }}" onclick="window.location=this.dataset.url">
+  <i data-lucide="file-text"></i>
+  <h3>Reports & Records</h3>
+  <p>View your health reports and prescriptions.</p>
+</div>
+
+<div class="card analytics" data-url="{{ url_for('health_analytics') }}" onclick="window.location=this.dataset.url">
+  <i data-lucide="bar-chart-3"></i>
+  <h3>Health Analytics</h3>
+  <p>See your progress and vital trends.</p>
+</div>
+
+<div class="card notifications" data-url="{{ url_for('notifications') }}" onclick="window.location=this.dataset.url">
+  <i data-lucide="bell"></i>
+  <h3>Notifications</h3>
+  <p>Get alerts for medicines and appointments.</p>
+</div>
+
+<div class="card directory" data-url="{{ url_for('directory') }}" onclick="window.location=this.dataset.url">
+  <i data-lucide="users"></i>
+  <h3>Doctor / Hospital Directory</h3>
+  <p>Find and contact doctors or hospitals easily.</p>
+</div>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    const greeting = document.getElementById("greeting");
+    const dateTime = document.getElementById("dateTime");
+
+    const username = "{{ username }}";
+    const role = "{{ role }}";
+
+    function updateGreeting() {
+      const now = new Date();
+      const hour = now.getHours();
+      let greetText = "";
+      if (hour < 12) greetText = "Good Morning 🌅";
+      else if (hour < 18) greetText = "Good Afternoon ☀️";
+      else greetText = "Good Evening 🌙";
+
+      greeting.textContent = `${greetText}! Welcome, ${username} (${role})`;
+      dateTime.textContent = now.toLocaleString();
+    }
+
+    updateGreeting();
+    setInterval(updateGreeting, 1000);
+  </script>
+</body>
+</html>

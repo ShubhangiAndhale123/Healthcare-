@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up | HealthCare+</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='signup.css') }}">
+   <style>
+body {
+  background:
+    linear-gradient(rgba(0, 153, 204, 0.55), rgba(0, 153, 204, 0.55)),
+    url("{{ url_for('static', filename='hospital-bg.jpg') }}") no-repeat center center/cover;
+}
+</style>
+
+</head>
+<body>
+
+
+  <div class="form-container">
+    <h2>Create Account</h2>
+    
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-container">
+      {% for category, message in messages %}
+        {% if category == 'error' %}
+          <div class="alert" style="color: red; margin-bottom: 10px;">
+            {{ message }}
+          </div>
+        {% else %}
+          <div class="alert" style="color: green; margin-bottom: 10px;">
+            {{ message }}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+
+
+   <form action="{{ url_for('signup') }}" method="POST">
+
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Create a password" required>
+
+      <label for="phone-no">Phone-No</label>
+      <input type="text" name="phone_no" placeholder="Enter Phone Number" required>
+
+      <label for="role">Role</label>
+      
+      <select id="role" name="role" required>
+        <option value="">Select Role</option>
+        <option>Patient</option>
+        <option>Doctor</option>
+        <option>Admin</option>
+      </select>
+
+      <button type="submit" class="btn btn-signup">Sign Up</button>
+    </form>
+
+    <p class="switch-text">Already have an account?</p>
+    <form action="{{ url_for('login') }}">
+    <button type="submit" class="btn btn-login">Log in</button>
+</form>
+
+  </div>
+</body>
+</html>
